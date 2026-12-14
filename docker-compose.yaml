@@ -1,4 +1,4 @@
-```yaml
+
 services:
   catalogue:
     image: catalogue:v1
