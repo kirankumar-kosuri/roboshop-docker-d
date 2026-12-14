@@ -14,7 +14,7 @@ WORKDIR /opt/server
 COPY --from=builder /opt/server /opt/server/
 ENV Mongo="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue"
-RUN chown roboshop:roboshop /opt/server
+RUN chown -R roboshop:roboshop /opt/server
 USER roboshop
 CMD [ "node","server.js" ]
 
