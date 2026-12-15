@@ -66,7 +66,7 @@ services:
     build: 
       context: ./shipping
       dockerfile: Dockerfile
-    image: kirankumarkosuri/shipping:v1
+    image: kirankumarkosuri/shipping:v2
     container_name: shipping
     depends_on:
       - mysql
