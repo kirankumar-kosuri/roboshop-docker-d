@@ -3,13 +3,13 @@
 #     build:
 #       context: ./catalogue
 #       dockerfile: Dockerfile
-#     image: kirankumarkosuri/catalogue:v3
+#     image: kirankumarkosuri/catalogue:v1
 #     container_name: catalogue
 #     depends_on:
 #     - mongodb
 #   mongodb:
 #     build: ./mongodb
-#     image: kirankumarkosuri/mongodb:v3
+#     image: kirankumarkosuri/mongodb:v1
 #     container_name: mongodb
 #     volumes:
 #     - mongodb:/data/db
@@ -20,7 +20,7 @@
 #     - redis:/data
 #   mysql:
 #     build: ./mysql
-#     image: kirankumarkosuri/mysql:v3
+#     image: kirankumarkosuri/mysql:v1
 #     container_name: mysql
 #     volumes:
 #     - mysql:/var/lib/mysql
@@ -34,28 +34,28 @@
 #       RABBITMQ_DEFAULT_PASS: roboshop123
 #   user:
 #     build: ./user
-#     image: kirankumarkosuri/user:v3
+#     image: kirankumarkosuri/user:v1
 #     container_name: user
 #     depends_on:
 #     - mongodb
 #     - redis
 #   cart:
 #     build: ./cart
-#     image: kirankumarkosuri/cart:v3
+#     image: kirankumarkosuri/cart:v1
 #     container_name: cart
 #     depends_on:
 #     - redis
 #     - catalogue
 #   shipping:
 #     build: ./shipping
-#     image: kirankumarkosuri/shipping:v3
+#     image: kirankumarkosuri/shipping:v1
 #     container_name: shipping
 #     depends_on:
 #     - mysql
 #     - cart
 #   payment:
 #     build: ./payment
-#     image: kirankumarkosuri/payment:v3
+#     image: kirankumarkosuri/payment:v1
 #     container_name: payment
 #     depends_on:
 #     - rabbitmq
@@ -63,7 +63,7 @@
 #     - user
 #   frontend:
 #     build: ./frontend
-#     image: kirankumarkosuri/frontend:v3
+#     image: kirankumarkosuri/frontend:v1
 #     container_name: frontend
 #     ports:
 #     - "80:80"
@@ -90,7 +90,7 @@ services:
     build: 
       context: ./catalogue
       dockerfile: Dockerfile
-    image: kirankumarkosuri/catalogue:v3
+    image: kirankumarkosuri/catalogue:v1
     container_name: catalogue
     # ports:
     #   - "8080:8080"
@@ -103,7 +103,7 @@ services:
     build: 
       context: ./mongodb
       dockerfile: Dockerfile
-    image: kirankumarkosuri/mongodb:v3
+    image: kirankumarkosuri/mongodb:v1
     container_name: mongodb
     volumes:
       - mongodb:/data/db
@@ -118,7 +118,7 @@ services:
     build: 
       context: ./mysql
       dockerfile: Dockerfile
-    image: kirankumarkosuri/mysql:v3
+    image: kirankumarkosuri/mysql:v1
     container_name: mysql
     volumes:
       - mysql:/var/lib/mysql
@@ -137,7 +137,7 @@ services:
     build: 
       context: ./user
       dockerfile: Dockerfile
-    image: kirankumarkosuri/user:v3
+    image: kirankumarkosuri/user:v1
     container_name: user
     depends_on:
       - mongodb
@@ -147,7 +147,7 @@ services:
     build: 
       context: ./user
       dockerfile: Dockerfile
-    image: kirankumarkosuri/cart:v3
+    image: kirankumarkosuri/cart:v1
     container_name: cart
     depends_on:
       - redis
@@ -157,7 +157,7 @@ services:
     build: 
       context: ./shipping
       dockerfile: Dockerfile
-    image: kirankumarkosuri/shipping:v3
+    image: kirankumarkosuri/shipping:v1
     container_name: shipping
     depends_on:
       - mysql
@@ -167,7 +167,7 @@ services:
     build: 
       context: ./payment
       dockerfile: Dockerfile
-    image: kirankumarkosuri/payment:v3
+    image: kirankumarkosuri/payment:v1
     container_name: payment
     depends_on:
       - rabbitmq
@@ -178,7 +178,7 @@ services:
     build: 
       context: ./frontend
       dockerfile: Dockerfile
-    image: kirankumarkosuri/frontend:v3
+    image: kirankumarkosuri/frontend:v1
     container_name: frontend
     ports:
       - "80:80"
