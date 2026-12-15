@@ -12,7 +12,7 @@ services:
     build: 
       context: ./mongodb
       dockerfile: Dockerfile
-    image: kirankumarkosuri/mongodb:v1
+    image: kirankumarkosuri/mongodb:v6
     container_name: mongodb
     volumes:
       - mongodb:/data/db
@@ -27,7 +27,7 @@ services:
     build: 
       context: ./mysql
       dockerfile: Dockerfile
-    image: kirankumarkosuri/mysql:v1
+    image: kirankumarkosuri/mysql:v6
     container_name: mysql
     volumes:
       - mysql:/var/lib/mysql
@@ -46,7 +46,7 @@ services:
     build: 
       context: ./user
       dockerfile: Dockerfile
-    image: kirankumarkosuri/user:v1
+    image: kirankumarkosuri/user:v6
     container_name: user
     depends_on:
       - mongodb
@@ -66,7 +66,7 @@ services:
     build: 
       context: ./shipping
       dockerfile: Dockerfile
-    image: kirankumarkosuri/shipping:v1
+    image: kirankumarkosuri/shipping:v6
     container_name: shipping
     depends_on:
       - mysql
@@ -76,7 +76,7 @@ services:
     build: 
       context: ./payment
       dockerfile: Dockerfile
-    image: kirankumarkosuri/payment:v1
+    image: kirankumarkosuri/payment:v6
     container_name: payment
     depends_on:
       - rabbitmq
