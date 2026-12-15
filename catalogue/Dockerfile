@@ -10,6 +10,7 @@ RUN npm install
 
 FROM node:20.20.2-alpine3.22
 # Create a group and user
+EXPOSE 8008
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
 WORKDIR /opt/server
 COPY --from=builder /opt/server /opt/server/
@@ -17,7 +18,8 @@ ENV MONGO="true"    \
     MONGO_URL="mongodb://mongodb:27017/catalogue"
 RUN chown -R roboshop:roboshop /opt/server
 USER roboshop
-CMD [ "node","server.js" ]
+CMD [ "server.js" ]
+ENTRYPOINT [ "node" ]
 
 
 
