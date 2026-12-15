@@ -4,6 +4,36 @@ networks:
     name: roboshop
     external: false
 
+    
+
+  mongodb:
+    image: mongodb:v1
+    container_name: mongodb
+    volumes:
+    - mongodb:/data/db
+  redis:
+    image: redis:7.0
+    container_name: redis
+    volumes:
+    - redis:/data
+
+  mysql:
+    image: mysql:v1
+    container_name: mysql
+    volumes:
+    - mysql:/var/lib/mysql
+
+  rabbitmq:
+    image: rabbitmq:3
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
+      volumes:
+      - rabbitmq:/var/lib/rabbitmq
+
+
+
 services:
   catalogue:
     image: catalogue:v1
@@ -53,26 +83,8 @@ services:
     ports:
       - 80:80
 
-
+volumes:
   mongodb:
-    image: mongodb:v1
-    container_name: mongodb
   redis:
-    image: redis:7.0
-    container_name: redis
-
-  mysql:
-    image: mysql:v1
-    container_name: mysql
-
   rabbitmq:
-    image: rabbitmq:3
-    container_name: rabbitmq
-    environment:
-      RABBITMQ_DEFAULT_USER: roboshop
-      RABBITMQ_DEFAULT_PASS: roboshop123
-
-  
-  
-
-
+  mysql:
