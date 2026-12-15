@@ -34,9 +34,6 @@ services:
     volumes:
       - rabbitmq:/var/lib/rabbitmq
 
-
-
-services:
   catalogue:
     image: catalogue:v1
     container_name: catalogue
