@@ -1,118 +1,204 @@
-
 services:
   catalogue:
-    build: 
+    build:
       context: ./catalogue
       dockerfile: Dockerfile
-    image: kirankumarkosuri/catalogue:v1
+    image: kirankumarkosuri/catalogue:v2
     container_name: catalogue
-    # ports:
-    #   - "8080:8080"
-    expose:
-      - "8080"
     depends_on:
-      - mongodb
-
+    - mongodb
   mongodb:
-    build: 
-      context: ./mongodb
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/mongodb:v1
+    build: ./mongodb
+    image: kirankumarkosuri/mongodb:v2
     container_name: mongodb
     volumes:
-      - mongodb:/data/db
-
+    - mongodb:/data/db
   redis:
     image: redis:7.0
     container_name: redis
-    command: redis-server --bind 0.0.0.0 --protected-mode no
     volumes:
-      - redis:/data
-
+    - redis:/data
   mysql:
-    build: 
-      context: ./mysql
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/mysql:v1
+    build: ./mysql
+    image: kirankumarkosuri/mysql:v2
     container_name: mysql
     volumes:
-      - mysql:/var/lib/mysql
-
+    - mysql:/var/lib/mysql
   rabbitmq:
     image: rabbitmq:3
     container_name: rabbitmq
+    volumes: # -v rabbitmq:/var/lib/rabbitmq
+    - rabbitmq:/var/lib/rabbitmq
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT_PASS: roboshop123
-
-    volumes:
-      - rabbitmq:/var/lib/rabbitmq
-
   user:
-    build: 
-      context: ./user
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/user:v1
+    build: ./user
+    image: kirankumarkosuri/user:v2
     container_name: user
     depends_on:
-      - mongodb
-      - redis
-
+    - mongodb
+    - redis
   cart:
-    build: 
-      context: ./user
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/cart:v1
+    build: ./cart
+    image: kirankumarkosuri/cart:v2
     container_name: cart
     depends_on:
-      - redis
-      - catalogue
-
+    - redis
+    - catalogue
   shipping:
-    build: 
-      context: ./shipping
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/shipping:v1
+    build: ./shipping
+    image: kirankumarkosuri/shipping:v2
     container_name: shipping
     depends_on:
-      - mysql
-      - cart
-
+    - mysql
+    - cart
   payment:
-    build: 
-      context: ./payment
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/payment:v1
+    build: ./payment
+    image: kirankumarkosuri/payment:v2
     container_name: payment
     depends_on:
-      - rabbitmq
-      - cart
-      - user
-
+    - rabbitmq
+    - cart
+    - user
   frontend:
-    build: 
-      context: ./frontend
-      dockerfile: Dockerfile
-    image: kirankumarkosuri/frontend:v1
+    build: ./frontend
+    image: kirankumarkosuri/frontend:v2
     container_name: frontend
     ports:
-      - "80:80"
+    - "80:80"
     depends_on:
-      - catalogue
-      - user
-      - cart
-      - shipping
-      - payment
-
+    - catalogue
+    - user
+    - cart
+    - shipping
+    - payment
 networks:
   default:
     driver: bridge
     name: roboshop
-    external: false
-
-
+    external: false # true if you have created network manually using docker network command
 volumes:
-  mongodb:
+  mongodb: # docker volume create mongodb. /var/lib/docker/volumes
   redis:
-  rabbitmq:
   mysql:
+  rabbitmq:
+
+
+# services:
+#   catalogue:
+#     build: 
+#       context: ./catalogue
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/catalogue:v2
+#     container_name: catalogue
+#     # ports:
+#     #   - "8080:8080"
+#     expose:
+#       - "8080"
+#     depends_on:
+#       - mongodb
+
+#   mongodb:
+#     build: 
+#       context: ./mongodb
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/mongodb:v2
+#     container_name: mongodb
+#     volumes:
+#       - mongodb:/data/db
+
+#   redis:
+#     image: redis:7.0
+#     container_name: redis
+#     command: redis-server --bind 0.0.0.0 --protected-mode no
+#     volumes:
+#       - redis:/data
+
+#   mysql:
+#     build: 
+#       context: ./mysql
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/mysql:v2
+#     container_name: mysql
+#     volumes:
+#       - mysql:/var/lib/mysql
+
+#   rabbitmq:
+#     image: rabbitmq:3
+#     container_name: rabbitmq
+#     environment:
+#       RABBITMQ_DEFAULT_USER: roboshop
+#       RABBITMQ_DEFAULT_PASS: roboshop123
+
+#     volumes:
+#       - rabbitmq:/var/lib/rabbitmq
+
+#   user:
+#     build: 
+#       context: ./user
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/user:v2
+#     container_name: user
+#     depends_on:
+#       - mongodb
+#       - redis
+
+#   cart:
+#     build: 
+#       context: ./user
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/cart:v2
+#     container_name: cart
+#     depends_on:
+#       - redis
+#       - catalogue
+
+#   shipping:
+#     build: 
+#       context: ./shipping
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/shipping:v2
+#     container_name: shipping
+#     depends_on:
+#       - mysql
+#       - cart
+
+#   payment:
+#     build: 
+#       context: ./payment
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/payment:v2
+#     container_name: payment
+#     depends_on:
+#       - rabbitmq
+#       - cart
+#       - user
+
+#   frontend:
+#     build: 
+#       context: ./frontend
+#       dockerfile: Dockerfile
+#     image: kirankumarkosuri/frontend:v2
+#     container_name: frontend
+#     ports:
+#       - "80:80"
+#     depends_on:
+#       - catalogue
+#       - user
+#       - cart
+#       - shipping
+#       - payment
+
+# networks:
+#   default:
+#     driver: bridge
+#     name: roboshop
+#     external: false
+
+
+# volumes:
+#   mongodb:
+#   redis:
+#   rabbitmq:
+#   mysql:
