@@ -3,7 +3,7 @@ services:
     build: 
       context: ./catalogue
       dockerfile: Dockerfile
-    image: kirankumarkosuri/catalogue:v6
+    image: kirankumarkosuri/catalogue:v8
     container_name: catalogue
     expose:
       - 8080
@@ -14,7 +14,7 @@ services:
     build: 
       context: ./mongodb
       dockerfile: Dockerfile
-    image: kirankumarkosuri/mongodb:v6
+    image: kirankumarkosuri/mongodb:v8
     container_name: mongodb
     volumes:
       - mongodb:/data/db
@@ -29,7 +29,7 @@ services:
     build: 
       context: ./mysql
       dockerfile: Dockerfile
-    image: kirankumarkosuri/mysql:v6
+    image: kirankumarkosuri/mysql:v8
     container_name: mysql
     volumes:
       - mysql:/var/lib/mysql
@@ -48,7 +48,7 @@ services:
     build: 
       context: ./user
       dockerfile: Dockerfile
-    image: kirankumarkosuri/user:v6
+    image: kirankumarkosuri/user:v8
     container_name: user
     depends_on:
       - mongodb
@@ -58,7 +58,7 @@ services:
     build: 
       context: ./user
       dockerfile: Dockerfile
-    image: kirankumarkosuri/cart:v5
+    image: kirankumarkosuri/cart:v8
     container_name: cart
     depends_on:
       - redis
@@ -68,7 +68,7 @@ services:
     build: 
       context: ./shipping
       dockerfile: Dockerfile
-    image: kirankumarkosuri/shipping:v6
+    image: kirankumarkosuri/shipping:v8
     container_name: shipping
     depends_on:
       - mysql
@@ -78,7 +78,7 @@ services:
     build: 
       context: ./payment
       dockerfile: Dockerfile
-    image: kirankumarkosuri/payment:v6
+    image: kirankumarkosuri/payment:v8
     container_name: payment
     depends_on:
       - rabbitmq
@@ -89,7 +89,7 @@ services:
     build: 
       context: ./frontend
       dockerfile: Dockerfile
-    image: kirankumarkosuri/frontend:v5
+    image: kirankumarkosuri/frontend:v8
     container_name: frontend
     ports:
       - "80:80"
