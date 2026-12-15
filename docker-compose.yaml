@@ -84,117 +84,117 @@ volumes:
   mysql:
   rabbitmq:
 
-# services:
-#   catalogue:
-#     build: 
-#       context: ./catalogue
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/catalogue:v8
-#     container_name: catalogue
-#     expose:
-#       - 8080
-#     depends_on:
-#       - mongodb
+services:
+  catalogue:
+    build: 
+      context: ./catalogue
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/catalogue:v10
+    container_name: catalogue
+    expose:
+      - 8080
+    depends_on:
+      - mongodb
 
-#   mongodb:
-#     build: 
-#       context: ./mongodb
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/mongodb:v8
-#     container_name: mongodb
-#     volumes:
-#       - mongodb:/data/db
+  mongodb:
+    build: 
+      context: ./mongodb
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/mongodb:v10
+    container_name: mongodb
+    volumes:
+      - mongodb:/data/db
 
-#   redis:
-#     image: redis:7.0
-#     container_name: redis
-#     volumes:
-#       - redis:/data
+  redis:
+    image: redis:7.0
+    container_name: redis
+    volumes:
+      - redis:/data
 
-#   mysql:
-#     build: 
-#       context: ./mysql
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/mysql:v8
-#     container_name: mysql
-#     volumes:
-#       - mysql:/var/lib/mysql
+  mysql:
+    build: 
+      context: ./mysql
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/mysql:v10
+    container_name: mysql
+    volumes:
+      - mysql:/var/lib/mysql
 
-#   rabbitmq:
-#     image: rabbitmq:3
-#     container_name: rabbitmq
-#     environment:
-#       RABBITMQ_DEFAULT_USER: roboshop
-#       RABBITMQ_DEFAULT_PASS: roboshop123
+  rabbitmq:
+    image: rabbitmq:3
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
 
-#     volumes:
-#       - rabbitmq:/var/lib/rabbitmq
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
 
-#   user:
-#     build: 
-#       context: ./user
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/user:v8
-#     container_name: user
-#     depends_on:
-#       - mongodb
-#       - redis
+  user:
+    build: 
+      context: ./user
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/user:v10
+    container_name: user
+    depends_on:
+      - mongodb
+      - redis
 
-#   cart:
-#     build: 
-#       context: ./user
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/cart:v8
-#     container_name: cart
-#     depends_on:
-#       - redis
-#       - catalogue
+  cart:
+    build: 
+      context: ./cart
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/cart:v10
+    container_name: cart
+    depends_on:
+      - redis
+      - catalogue
 
-#   shipping:
-#     build: 
-#       context: ./shipping
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/shipping:v8
-#     container_name: shipping
-#     depends_on:
-#       - mysql
-#       - cart
+  shipping:
+    build: 
+      context: ./shipping
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/shipping:v10
+    container_name: shipping
+    depends_on:
+      - mysql
+      - cart
 
-#   payment:
-#     build: 
-#       context: ./payment
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/payment:v8
-#     container_name: payment
-#     depends_on:
-#       - rabbitmq
-#       - cart
-#       - user
+  payment:
+    build: 
+      context: ./payment
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/payment:v10
+    container_name: payment
+    depends_on:
+      - rabbitmq
+      - cart
+      - user
 
-#   frontend:
-#     build: 
-#       context: ./frontend
-#       dockerfile: Dockerfile
-#     image: kirankumarkosuri/frontend:v8
-#     container_name: frontend
-#     ports:
-#       - "80:80"
-#     depends_on:
-#       - catalogue
-#       - user
-#       - cart
-#       - shipping
-#       - payment
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: kirankumarkosuri/frontend:v10
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - catalogue
+      - user
+      - cart
+      - shipping
+      - payment
 
-# networks:
-#   default:
-#     driver: bridge
-#     name: roboshop
-#     external: false
+networks:
+  default:
+    driver: bridge
+    name: roboshop
+    external: false
 
 
-# volumes:
-#   mongodb:
-#   redis:
-#   rabbitmq:
-#   mysql:
+volumes:
+  mongodb:
+  redis:
+  rabbitmq:
+  mysql:
