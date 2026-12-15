@@ -3,8 +3,10 @@ services:
     build: 
       context: ./catalogue
       dockerfile: Dockerfile
-    image: kirankumarkosuri/catalogue:v5
+    image: kirankumarkosuri/catalogue:v6
     container_name: catalogue
+    expose:
+      - 8080
     depends_on:
       - mongodb
 
