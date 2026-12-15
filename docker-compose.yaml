@@ -87,7 +87,7 @@ services:
     build: 
       context: ./frontend
       dockerfile: Dockerfile
-    image: kirankumarkosuri/frontend:v1
+    image: kirankumarkosuri/frontend:v5
     container_name: frontend
     ports:
       - "80:80"
