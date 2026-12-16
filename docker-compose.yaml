@@ -38,13 +38,13 @@ services:
     volumes:
       - rabbitmq:/var/lib/rabbitmq
 
-  catalogue:
-    build: ./catalogue
-    dockerfile: Dockerfile
-    image: catalogue:v1
-    container_name: catalogue
-    depends_on:
-      - mongodb
+catalogue:
+  build: ./catalogue
+  dockerfile: Dockerfile
+  image: catalogue:v1
+  container_name: catalogue
+  depends_on:
+    - mongodb
 
   user:
     build: ./user
