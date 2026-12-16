@@ -27,7 +27,7 @@ EXPOSE 8008
 LABEL com.project="roboshop"    \
       component="cart"     \
       created_by="dockerfile"
-COPY --from=builder --chown=roboshop:roboshop /opt/server /opt/server /opt/server/
+COPY --from=builder --chown=roboshop:roboshop /opt/server /opt/server 
 ENV REDIS_HOST="redis"  \
     CATALOGUE_HOST="catalogue"   \
     CATALOGUE_PORT="8080"

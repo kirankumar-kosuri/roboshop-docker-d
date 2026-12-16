@@ -30,7 +30,7 @@ EXPOSE 8008
 LABEL com.project="roboshop"    \
       component="user"     \
       created_by="dockerfile"
-COPY --from=builder --chown=roboshop:roboshop /opt/server /opt/server /opt/server/
+COPY --from=builder --chown=roboshop:roboshop /opt/server /opt/server 
 ENV MONGO="true"    \
     REDIS_URL="redis://redis:6379"  \
     MONGO_URL="mongodb://mongodb:27017/users"
