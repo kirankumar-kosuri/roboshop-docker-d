@@ -8,6 +8,8 @@ networks:
 
 services:
   mongodb:
+    build: ./mongodb
+    dockerfile: Dockerfile
     image: mongodb:v1
     container_name: mongodb
     volumes:
@@ -20,6 +22,8 @@ services:
       - redis:/data
 
   mysql:
+    build: ./mysql
+    dockerfile: Dockerfile
     image: mysql:v1
     container_name: mysql
     volumes:
@@ -35,12 +39,16 @@ services:
       - rabbitmq:/var/lib/rabbitmq
 
   catalogue:
+    build: ./catalogue
+    dockerfile: Dockerfile
     image: catalogue:v1
     container_name: catalogue
     depends_on:
       - mongodb
 
   user:
+    build: ./user
+    dockerfile: Dockerfile
     image: user:v1
     container_name: user
     depends_on:
@@ -48,6 +56,8 @@ services:
       - mongodb
 
   cart:
+    build: ./cart
+    dockerfile: Dockerfile
     image: cart:v1
     container_name: cart
     depends_on:
@@ -55,6 +65,8 @@ services:
       - catalogue
 
   shipping:
+    build: ./shipping
+    dockerfile: Dockerfile
     image: shipping:v1
     container_name: shipping
     depends_on:
@@ -62,6 +74,8 @@ services:
       - cart
 
   payment:
+    build: ./payment
+    dockerfile: Dockerfile
     image: payment:v1
     container_name: payment
     depends_on:
@@ -70,6 +84,8 @@ services:
       - rabbitmq
 
   frontend:
+    build: ./frontend
+    dockerfile: Dockerfile
     image: frontend:v1
     container_name: frontend
     depends_on:
