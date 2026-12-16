@@ -27,4 +27,4 @@ ENV CART_ENDPOINT="cart:8080"   \
     DB_HOST="mysql"
 COPY --from=builder --chown=roboshop:roboshop /opt/server/shipping.jar .
 USER roboshop
-ENTRYPOINT [ "java","-jar","shipping.jar" ]
+ENTRYPOINT [ "sh", "-c", "sleep 30 && java -jar shipping.jar" ]
