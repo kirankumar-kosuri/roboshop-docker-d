@@ -1,4 +1,4 @@
-FROM node:20.20.2-alpine3.21 AS builder
+FROM node:20.19.5-alpine3.21 AS builder
 WORKDIR /opt/server
 EXPOSE 8080
 COPY *.json .
@@ -8,7 +8,7 @@ RUN npm install
 
 
 
-FROM node:20.20.2-alpine3.21
+FROM node:20.19.5-alpine3.21
 # Create a group and user
 EXPOSE 8008
 LABEL com.project="roboshop"    \
