@@ -17,7 +17,7 @@ EXPOSE 8008
 LABEL com.project="roboshop"    \
       component="catalogue"     \
       created_by="dockerfile"
-COPY --from=builder -R roboshop:roboshop /opt/server /opt/server /opt/server/
+COPY --from=builder --chown=roboshop:roboshop /opt/server /opt/server /opt/server/
 ENV MONGO="true"    \
     MONGO_URL="mongodb://mongodb:27017/catalogue"
 USER roboshop
