@@ -11,6 +11,9 @@ RUN npm install
 FROM node:20.20.2-alpine3.22
 # Create a group and user
 EXPOSE 8008
+LABEL com.project="roboshop"    \
+      component="catalogue"     \
+      created_by="dockerfile"
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop
 WORKDIR /opt/server
 COPY --from=builder /opt/server /opt/server/
